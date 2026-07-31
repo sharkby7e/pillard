@@ -66,3 +66,6 @@ end
 gem "factory_bot_rails"
 gem "rails_icons", "~> 1.9"
 gem "friendly_id", "~> 5.7.0"
+
+# Send Web Push notifications [https://github.com/pushpad/web-push]
+gem "web-push"

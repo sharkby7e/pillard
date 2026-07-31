@@ -39,3 +39,6 @@
 .solargraph.yml
 
 .idea/
+
+# Local planning docs (not shared/committed)
+/plans/

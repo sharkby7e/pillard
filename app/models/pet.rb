@@ -3,6 +3,8 @@ class Pet < ApplicationRecord
   friendly_id :name, use: :slugged
 
   has_many :dosings
+
+  scope :not_dosed_today, -> { where.not(id: Dosing.created_today.select(:pet_id)) }
 end
 
 # == Schema Information

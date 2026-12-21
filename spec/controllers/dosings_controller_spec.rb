@@ -47,4 +47,27 @@ RSpec.describe DosingsController, type: :controller do
       end
     end
   end
+
+  describe "#create" do
+    let!(:basil) { create(:pet, name: "Basil") }
+
+    it "notifies the other subscribed devices" do
+      allow(PushSubscription).to receive(:broadcast)
+      cookies[:push_endpoint] = "https://push.example.com/send/this-phone"
+
+      post :create, params: { pet_id: basil.slug, dosing: { side: "left" } }
+
+      expect(PushSubscription).to have_received(:broadcast).with(
+        title: "Basil was dosed", body: "Left ear", except_endpoint: "https://push.example.com/send/this-phone"
+      )
+    end
+
+    it "is a one-line notification when there's no side" do
+      allow(PushSubscription).to receive(:broadcast)
+
+      post :create, params: { pet_id: basil.slug, dosing: { side: "" } }
+
+      expect(PushSubscription).to have_received(:broadcast).with(title: "Basil was dosed", body: nil, except_endpoint: nil)
+    end
+  end
 end

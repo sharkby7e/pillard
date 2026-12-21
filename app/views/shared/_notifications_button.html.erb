@@ -1,0 +1,13 @@
+<div data-controller="notifications">
+  <button
+    data-notifications-target="button"
+    data-action="click->notifications#subscribe"
+    type="button"
+    hidden
+    aria-label="Enable notifications"
+    title="Enable notifications"
+    class="fixed top-16 right-4 p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-200 cursor-pointer"
+  >
+    <%= icon "bell", class: "w-6 h-6 text-gray-700 dark:text-gray-200" %>
+  </button>
+</div>

@@ -23,11 +23,20 @@ class DosingsController < ApplicationController
     @dosing = @pet.dosings.new(dosing_attributes)
 
     if @dosing.save!
+      notify_other_devices
       redirect_to pet_dosings_path(@pet), status: :see_other
     end
   end
 
   private
+
+  def notify_other_devices
+    PushSubscription.broadcast(
+      title: "#{@pet.name} was dosed",
+      body: @dosing.side && "#{@dosing.side.capitalize} ear",
+      except_endpoint: cookies[:push_endpoint]
+    )
+  end
 
   def dosing_attributes
     params.require(:dosing).permit(:side)

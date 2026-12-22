@@ -1,4 +1,4 @@
-<div class="relative inline-block text-base font-normal" data-controller="popover" data-action="click@window->popover#closeOutside keydown.esc@window->popover#close">
+<div class="absolute top-4 right-4" data-controller="popover" data-action="click@window->popover#closeOutside keydown.esc@window->popover#close">
   <button
     data-popover-target="button"
     data-action="popover#toggle"
@@ -7,7 +7,7 @@
     aria-controls="<%= dom_id(pet, :history) %>"
     aria-label="Last 7 days for <%= pet.name.titleize %>"
     title="Last 7 days"
-    class="block p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200 cursor-pointer"
+    class="block p-2.5 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200 cursor-pointer"
   >
     <%= icon "clock", class: "size-6" %>
   </button>
@@ -16,7 +16,7 @@
     id="<%= dom_id(pet, :history) %>"
     data-popover-target="bubble"
     hidden
-    class="absolute bottom-full left-1/2 -translate-x-1/2 z-10 p-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-lg"
+    class="absolute top-full right-0 mt-2 z-10 p-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-lg"
   >
     <ul class="flex gap-1">
       <% pet.recent_days.each do |day, dosed| %>
@@ -31,6 +31,6 @@
         </li>
       <% end %>
     </ul>
-    <span class="absolute top-full left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45 size-3 border-r border-b border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"></span>
+    <span class="absolute bottom-full right-4 translate-y-1/2 rotate-45 size-3 border-l border-t border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"></span>
   </div>
 </div>

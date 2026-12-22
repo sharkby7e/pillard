@@ -1,27 +1,27 @@
 <%= turbo_frame_tag dom_id(@pet, :dosing) do %>
-  <div class='flex-col w-full font-bold text-4xl text-center space-y-2'>
-    <% if @dosed %>
-      <div class="space-y-8">
-        <p class="text-emerald-700 dark:text-emerald-400">Yes</p>
-        <p class="text-emerald-950 dark:text-emerald-200 font-normal text-base">You dosed
-          <%= @pet.name %>
-          at
-          <%= @today_dosing.created_at.strftime("%I:%M %P") %>
-          <% if @last_dosing_side.present? %>
-            on the <%= @last_dosing_side %>
-          <% end %>
-        </p>
-      </div>
-    <% else %>
-      <div class="flex-col space-y-4">
-        <p class="text-red-600 dark:text-red-400">No</p>
+  <div class="flex flex-col gap-3 min-h-28">
+    <div class="flex items-center gap-4">
+      <% if @dosed %>
+        <p class="min-w-20 text-5xl font-extrabold text-emerald-700 dark:text-emerald-400">Yes</p>
+      <% else %>
+        <p class="min-w-20 text-5xl font-extrabold text-red-600 dark:text-red-400">No</p>
         <% if @last_dosing_side.present? %>
-          <p class="text-red-950 dark:text-red-200 text-base">Yesterday <%= @pet.name %> was a <%= @last_dosing_side %>-ear girl</p>
-          <%= button_to "Dose #{@pet.name.titleize} on the #{@dosing_side} side", pet_dosings_path(dosing: {side: @dosing_side}), class: "border-1 border-black dark:border-gray-600 bg-gray-500 dark:bg-gray-700 rounded-md border text-lg font-normal text-white p-2 cursor-pointer" %>
-        <% else %>
-          <%= button_to "Dose #{@pet.name.titleize}", pet_dosings_path(dosing:{side: nil}), class: "border-1 border-black dark:border-gray-600 bg-gray-500 dark:bg-gray-700 rounded-md border text-lg font-normal text-white p-2 cursor-pointer" %>
+          <p class="text-gray-600 dark:text-gray-400">Yesterday <%= @pet.name %> was a <%= @last_dosing_side %>-ear girl</p>
         <% end %>
-      </div>
+      <% end %>
+    </div>
+
+    <% if @dosed %>
+      <p class="min-h-13 text-gray-600 dark:text-gray-400">You dosed
+        <%= @pet.name %>
+        <%= dosed_when(@today_dosing) %>
+        <% if @last_dosing_side.present? %>
+          on the <%= @last_dosing_side %>
+        <% end %>
+      </p>
+    <% else %>
+      <% label, side = @last_dosing_side.present? ? ["Dose #{@pet.name.titleize} on the #{@dosing_side} side", @dosing_side] : ["Dose #{@pet.name.titleize}", nil] %>
+      <%= button_to label, pet_dosings_path(dosing: { side: side }), class: "w-full min-h-13 p-2 rounded-lg border border-gray-900 dark:border-gray-600 bg-gray-900 dark:bg-gray-700 text-lg text-white cursor-pointer" %>
     <% end %>
 
     <%= render "history", pet: @pet %>

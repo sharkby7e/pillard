@@ -11,6 +11,6 @@
 basil = Pet.find_or_create_by!(name: "Basil")
 finch = Pet.find_or_create_by!(name: "Finch")
 
-finch.dosings.create!
+finch.dosings.create! if finch.dosings.created_today.none?
 
-basil.dosings.create!(side: :left, created_at: 1.day.ago)
+basil.dosings.create!(side: :left, created_at: 1.day.ago) if basil.dosings.none?

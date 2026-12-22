@@ -22,12 +22,20 @@ class DosingsController < ApplicationController
 
     @dosing = @pet.dosings.new(dosing_attributes)
 
-    if @dosing.save!
-      redirect_to pet_dosings_path(@pet), status: :see_other
-    end
+    # A refused duplicate (say, from a stale screen) lands on the same page, which shows the earlier dose.
+    notify_other_devices if @dosing.save
+    redirect_to pet_dosings_path(@pet), status: :see_other
   end
 
   private
+
+  def notify_other_devices
+    PushSubscription.broadcast(
+      title: "#{@pet.name} was dosed",
+      body: @dosing.side && "#{@dosing.side.capitalize} ear",
+      except_endpoint: cookies[:push_endpoint]
+    )
+  end
 
   def dosing_attributes
     params.require(:dosing).permit(:side)

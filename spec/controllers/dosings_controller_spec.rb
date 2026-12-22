@@ -19,6 +19,8 @@ RSpec.describe DosingsController, type: :controller do
       expect(response.body).to have_css("button[aria-label='Last 7 days for Basil']")
       expect(response.body).to have_css("li", text: / Dosed/, visible: :all, count: 1)
       expect(response.body).to have_css("li", text: "Not dosed", visible: :all, count: 6)
+      expect(response.body).to have_css("li:last-child", text: "Today", visible: :all)
+      expect(response.body).to have_css("li", text: "Today", visible: :all, count: 1)
     end
 
     context "there was a dosing today" do

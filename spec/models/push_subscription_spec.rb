@@ -21,6 +21,12 @@ RSpec.describe PushSubscription, type: :model do
   describe "#deliver" do
     let(:subscription) { create(:push_subscription) }
 
+    # CI has no master key, so there are no real VAPID keys to read.
+    before do
+      allow(Rails.application.credentials).to receive(:vapid)
+        .and_return({ subject: "mailto:test@example.com", public_key: "public-key", private_key: "private-key" })
+    end
+
     it "sends the notification payload to the push service" do
       allow(WebPush).to receive(:payload_send)
 

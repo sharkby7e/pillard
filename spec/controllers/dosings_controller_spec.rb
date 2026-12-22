@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe DosingsController, type: :controller do
+  include ActiveSupport::Testing::TimeHelpers
+
   describe "#index" do
     let!(:basil) { create(:pet, name: "Basil") }
     let(:finch) { create(:pet, name: "Finch") }
@@ -30,6 +32,16 @@ RSpec.describe DosingsController, type: :controller do
         get :index, params: { pet_id: basil.slug }
 
         expect(response.body).to have_content "Yes"
+      end
+
+      it "says just now for the first 5 minutes, then the time" do
+        dosed_at = today_dosing.created_at
+
+        travel_to(dosed_at + 4.minutes) { get :index, params: { pet_id: basil.slug } }
+        expect(response.body).to have_content(/You dosed\s+Basil\s+just now/)
+
+        travel_to(dosed_at + 6.minutes) { get :index, params: { pet_id: basil.slug } }
+        expect(response.body).to have_content(/You dosed\s+Basil\s+at #{dosed_at.strftime("%I:%M %P")}/)
       end
 
       it "only does dosings for the pet that you're on" do

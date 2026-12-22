@@ -1,12 +1,10 @@
 <%= turbo_frame_tag dom_id(@pet, :dosings) do %>
-  <div class="flex flex-col justify-between pt-6">
-    <div class="flex flex-col h-1/2">
-      <h1 class="font-bold text-center text-2xl text-gray-900 dark:text-gray-100">Has
-        <%= @pet.name.titleize %>
-        been dosed today?</h1>
-      <%= turbo_frame_tag dom_id(@pet, :dosing), src: pet_dosings_path(@pet), loading: :lazy, class: "min-h-[200px] mt-6" do %>
-        <%= icon "trailing-spinner", library: "animated", class: ["size-8", "text-gray-900", "dark:text-gray-100"] %>
-      <% end %>
-    </div>
+  <div class="relative flex flex-col gap-3 w-[calc(100vw-4rem)] max-w-sm p-4 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+    <h1 class="min-h-11 pt-2 pr-12 font-bold text-lg text-gray-900 dark:text-gray-100">Has
+      <%= @pet.name.titleize %>
+      been dosed today?</h1>
+    <%= turbo_frame_tag dom_id(@pet, :dosing), src: pet_dosings_path(@pet), loading: :lazy, class: "block min-h-28" do %>
+      <%= icon "trailing-spinner", library: "animated", class: ["size-8", "text-gray-900", "dark:text-gray-100"] %>
+    <% end %>
   </div>
 <% end %>

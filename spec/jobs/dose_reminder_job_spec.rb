@@ -17,7 +17,7 @@ RSpec.describe DoseReminderJob, type: :job do
   end
 
   it "words the follow-up as a second reminder" do
-    DoseReminderJob.perform_now(true)
+    DoseReminderJob.perform_now(followup: true)
 
     expect(PushSubscription).to have_received(:broadcast).with(title: "Basil still hasn't been dosed today", body: "Tap to log a dose")
   end

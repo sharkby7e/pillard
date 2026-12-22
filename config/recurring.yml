@@ -15,5 +15,5 @@ production:
     schedule: "0 9 * * * America/New_York"
   dose_reminder_followup:
     class: DoseReminderJob
-    args: [ true ]
+    args: [ { followup: true } ]
     schedule: "0 19 * * * America/New_York"

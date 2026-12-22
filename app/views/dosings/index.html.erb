@@ -1,15 +1,17 @@
 <%= turbo_frame_tag dom_id(@pet, :dosing) do %>
-  <div class='flex-col w-full font-bold text-4xl text-center space-y-8'>
+  <div class='flex-col w-full font-bold text-4xl text-center space-y-2'>
     <% if @dosed %>
-      <p class="text-emerald-700 dark:text-emerald-400">Yes</p>
-      <p class="text-emerald-950 dark:text-emerald-200 font-normal text-base">You dosed
-        <%= @pet.name %>
-        at
-        <%= @today_dosing.created_at.strftime("%I:%M %P") %>
-        <% if @last_dosing_side.present? %>
-          on the <%= @last_dosing_side %>
-        <% end %>
-      </p>
+      <div class="space-y-8">
+        <p class="text-emerald-700 dark:text-emerald-400">Yes</p>
+        <p class="text-emerald-950 dark:text-emerald-200 font-normal text-base">You dosed
+          <%= @pet.name %>
+          at
+          <%= @today_dosing.created_at.strftime("%I:%M %P") %>
+          <% if @last_dosing_side.present? %>
+            on the <%= @last_dosing_side %>
+          <% end %>
+        </p>
+      </div>
     <% else %>
       <div class="flex-col space-y-4">
         <p class="text-red-600 dark:text-red-400">No</p>

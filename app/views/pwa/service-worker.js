@@ -1,6 +1,10 @@
 self.addEventListener("push", (event) => {
   const { title, options } = event.data.json()
-  event.waitUntil(self.registration.showNotification(title, options))
+  event.waitUntil(Promise.all([
+    self.registration.showNotification(title, options),
+    clients.matchAll({ type: "window", includeUncontrolled: true })
+      .then((windows) => windows.forEach((client) => client.postMessage("refresh")))
+  ]))
 })
 
 // Tapping a notification brings Pillard to the front (or opens it) on its path, the home page for now.

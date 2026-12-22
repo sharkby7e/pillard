@@ -11,6 +11,18 @@ RSpec.describe DosingsController, type: :controller do
       expect(response).to be_successful
     end
 
+    it "shows the last 7 days as checks and x's" do
+      create(:dosing, pet: basil, created_at: 1.day.ago)
+
+      get :index, params: { pet_id: basil.slug }
+
+      expect(response.body).to have_css("button[aria-label='Last 7 days for Basil']")
+      expect(response.body).to have_css("li", text: / Dosed/, visible: :all, count: 1)
+      expect(response.body).to have_css("li", text: "Not dosed", visible: :all, count: 6)
+      expect(response.body).to have_css("li:last-child", text: "Today", visible: :all)
+      expect(response.body).to have_css("li", text: "Today", visible: :all, count: 1)
+    end
+
     context "there was a dosing today" do
       let!(:today_dosing) { create(:dosing, pet_id: basil.id) }
 

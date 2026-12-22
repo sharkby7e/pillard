@@ -51,6 +51,15 @@ RSpec.describe DosingsController, type: :controller do
   describe "#create" do
     let!(:basil) { create(:pet, name: "Basil") }
 
+    it "ignores a second dose on the same day" do
+      create(:dosing, pet: basil)
+      allow(PushSubscription).to receive(:broadcast)
+
+      expect { post :create, params: { pet_id: basil.slug, dosing: { side: "left" } } }.not_to change(Dosing, :count)
+      expect(response).to redirect_to(pet_dosings_path(basil))
+      expect(PushSubscription).not_to have_received(:broadcast)
+    end
+
     it "notifies the other subscribed devices" do
       allow(PushSubscription).to receive(:broadcast)
       cookies[:push_endpoint] = "https://push.example.com/send/this-phone"

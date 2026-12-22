@@ -21,7 +21,7 @@
       </p>
     <% else %>
       <% label, side = @last_dosing_side.present? ? ["Dose #{@pet.name.titleize} on the #{@dosing_side} side", @dosing_side] : ["Dose #{@pet.name.titleize}", nil] %>
-      <%= button_to label, pet_dosings_path(dosing: { side: side }), class: "w-full min-h-13 p-2 rounded-lg border border-black dark:border-gray-600 bg-gray-500 dark:bg-gray-700 text-lg text-white cursor-pointer" %>
+      <%= button_to label, pet_dosings_path(dosing: { side: side }), class: "w-full min-h-13 p-2 rounded-lg border border-gray-900 dark:border-gray-600 bg-gray-900 dark:bg-gray-700 text-lg text-white cursor-pointer" %>
     <% end %>
 
     <%= render "history", pet: @pet %>

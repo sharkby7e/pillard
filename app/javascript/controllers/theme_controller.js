@@ -7,12 +7,14 @@ export default class extends Controller {
     this.applyTheme()
     this.updateToggleState()
 
+    // Kept so disconnect removes this same function; bind makes a new one on every call.
+    this.onSystemChange = this.handleSystemChange.bind(this)
     this.mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
-    this.mediaQuery.addEventListener("change", this.handleSystemChange.bind(this))
+    this.mediaQuery.addEventListener("change", this.onSystemChange)
   }
 
   disconnect() {
-    this.mediaQuery?.removeEventListener("change", this.handleSystemChange.bind(this))
+    this.mediaQuery?.removeEventListener("change", this.onSystemChange)
   }
 
   toggle() {

@@ -43,8 +43,9 @@ module DeviceUnlocking
   end
 
   # Stored in place of the password, so changing the password locks every device again.
+  # Keyed with the app's secret, so a copied cookie can't be used to guess the password.
   def password_fingerprint
     password = Rails.configuration.x.dosing_password
-    Digest::SHA256.hexdigest(password) if password
+    OpenSSL::HMAC.hexdigest("SHA256", Rails.application.secret_key_base, password) if password
   end
 end

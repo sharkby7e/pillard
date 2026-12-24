@@ -3,7 +3,10 @@ import "@hotwired/turbo-rails"
 import "controllers"
 
 // A suspended PWA comes back showing whatever it last rendered, so fetch the page again.
-const refresh = () => Turbo.visit(location.href, { action: "replace" })
+// Not while a modal is open: leaving to copy the password shouldn't close it.
+const refresh = () => {
+  if (!document.querySelector("dialog[open]")) Turbo.visit(location.href, { action: "replace" })
+}
 
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") refresh()

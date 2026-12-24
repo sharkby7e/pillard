@@ -21,9 +21,24 @@
       </p>
     <% else %>
       <% label, side = @last_dosing_side.present? ? ["Dose #{@pet.name.titleize} on the #{@dosing_side} side", @dosing_side] : ["Dose #{@pet.name.titleize}", nil] %>
-      <%= button_to label, pet_dosings_path(dosing: { side: side }), class: "w-full min-h-13 p-2 rounded-lg border border-gray-900 dark:border-gray-600 bg-gray-900 dark:bg-gray-700 text-lg text-white cursor-pointer" %>
+      <% button_class = "w-full min-h-13 p-2 rounded-lg border border-gray-900 dark:border-gray-600 bg-gray-900 dark:bg-gray-700 text-lg text-white cursor-pointer" %>
+      <% if unlocked? %>
+        <%= button_to label, pet_dosings_path(dosing: { side: side }), class: button_class %>
+      <% else %>
+        <div data-controller="dialog">
+          <button type="button" data-action="dialog#open" class="<%= button_class %>"><%= label %></button>
+          <%= render "shared/unlock_dialog", id: dom_id(@pet, :unlock), url: pet_dosings_path(@pet), submit: label,
+            fields: { "dosing[side]" => side }, demo_path: pet_dosings_path(@pet, demo: true) %>
+        </div>
+      <% end %>
     <% end %>
 
-    <%= render "history", pet: @pet %>
+    <% if @demo %>
+      <p class="text-amber-700 dark:text-amber-400">Demo only, nothing was saved.
+        <%= link_to "Reset", pet_dosings_path(@pet), class: "underline" %>
+      </p>
+    <% end %>
+
+    <%= render "history", pet: @pet, demo: @demo %>
   </div>
 <% end %>

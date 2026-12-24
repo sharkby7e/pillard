@@ -3,6 +3,8 @@ require 'rails_helper'
 RSpec.describe DosingsController, type: :controller do
   include ActiveSupport::Testing::TimeHelpers
 
+  before { cookies.signed[:unlocked] = Digest::SHA256.hexdigest("basil") }
+
   describe "#index" do
     let!(:basil) { create(:pet, name: "Basil") }
     let(:finch) { create(:pet, name: "Finch") }

@@ -29,6 +29,7 @@ env:
   secret:
     - RAILS_MASTER_KEY
     - POSTGRES_PASSWORD
+    - DOSING_PASSWORD
 
 aliases:
   console: app exec --interactive --reuse "bin/rails console"

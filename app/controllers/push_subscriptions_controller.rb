@@ -1,4 +1,6 @@
 class PushSubscriptionsController < ApplicationController
+  before_action -> { head :unauthorized unless unlocked? }, only: :create
+
   def create
     subscription = PushSubscription.find_or_initialize_by(endpoint: params[:endpoint])
     subscription.assign_attributes(

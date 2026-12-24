@@ -1,0 +1,27 @@
+<%# locals: (id:, url: unlock_path, submit: "Unlock", fields: {}, demo_path: nil) %>
+<%# A click on the dialog itself, rather than its contents, is a click on the backdrop. %>
+<dialog id="<%= id %>"
+  data-dialog-target="dialog"
+  data-action="click->dialog#closeFromBackdrop close->dialog#reset turbo:before-cache@document->dialog#close"
+  aria-labelledby="<%= id %>_title"
+  class="m-auto w-[calc(100vw-4rem)] max-w-sm rounded-2xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 shadow-lg backdrop:bg-black/50">
+  <div class="flex flex-col gap-3 p-4">
+    <%= form_with url: url, data: { turbo_frame: "_top" }, class: "flex flex-col gap-3" do %>
+      <%= hidden_field_tag :dialog, id, id: nil %>
+      <% fields.each do |name, value| %>
+        <%= hidden_field_tag name, value, id: nil %>
+      <% end %>
+      <label id="<%= id %>_title" for="<%= id %>_password" class="font-bold text-lg">Enter the password</label>
+      <p id="<%= id %>_error" role="alert" data-dialog-target="error" class="min-h-5 text-sm text-red-600 dark:text-red-400"></p>
+      <%= password_field_tag :password, nil, id: "#{id}_password", required: true, autofocus: true, autocomplete: "current-password",
+        class: "w-full min-h-13 p-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-lg" %>
+      <%= submit_tag submit, class: "w-full min-h-13 p-2 rounded-lg border border-gray-900 dark:border-gray-600 bg-gray-900 dark:bg-gray-700 text-lg text-white cursor-pointer" %>
+    <% end %>
+
+    <% if demo_path %>
+      <%= link_to "Show me a demo", demo_path, class: "flex items-center justify-center w-full min-h-13 p-2 rounded-lg border border-gray-900 dark:border-gray-600 text-lg" %>
+    <% end %>
+
+    <button type="button" data-action="dialog#close" class="text-gray-600 dark:text-gray-400 underline cursor-pointer">Cancel</button>
+  </div>
+</dialog>

@@ -4,6 +4,7 @@ import { Controller } from "@hotwired/stimulus"
 // Permission is only requested on tap, which iOS requires.
 export default class extends Controller {
   static targets = ["button"]
+  static values = { locked: Boolean }
 
   async connect() {
     if (!this.supported) return
@@ -11,14 +12,16 @@ export default class extends Controller {
     const registration = await navigator.serviceWorker.ready
     const subscription = await registration.pushManager.getSubscription()
 
-    if (subscription) {
+    if (subscription && !this.lockedValue) {
       await this.save(subscription) // re-sync in case the server lost it
-    } else if (Notification.permission !== "denied") {
+    } else if (!subscription && Notification.permission !== "denied") {
       this.buttonTarget.hidden = false
     }
   }
 
   async subscribe() {
+    if (this.lockedValue) return this.element.querySelector("dialog").showModal()
+
     if (await Notification.requestPermission() !== "granted") {
       this.buttonTarget.hidden = true
       return

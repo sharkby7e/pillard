@@ -6,6 +6,8 @@ RSpec.describe "Push subscriptions", type: :request do
   end
 
   describe "POST /push_subscription" do
+    before { post "/unlock", params: { password: "basil" } }
+
     it "saves the browser's subscription" do
       post "/push_subscription", params: subscription_json, as: :json, headers: { "User-Agent" => "iPhone Safari" }
 
@@ -26,6 +28,15 @@ RSpec.describe "Push subscriptions", type: :request do
       post "/push_subscription", params: { endpoint: "https://push.example.com/send/abc" }, as: :json
 
       expect(response).to have_http_status(:unprocessable_content)
+    end
+  end
+
+  describe "POST /push_subscription from a locked device" do
+    it "is refused" do
+      post "/push_subscription", params: subscription_json, as: :json
+
+      expect(response).to have_http_status(:unauthorized)
+      expect(PushSubscription.count).to eq 0
     end
   end
 

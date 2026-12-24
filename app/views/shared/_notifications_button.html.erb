@@ -1,4 +1,4 @@
-<div data-controller="notifications">
+<div data-controller="notifications dialog" data-notifications-locked-value="<%= !unlocked? %>">
   <button
     data-notifications-target="button"
     data-action="click->notifications#subscribe"
@@ -10,4 +10,8 @@
   >
     <%= icon "bell", class: "w-6 h-6 text-gray-700 dark:text-gray-200" %>
   </button>
+
+  <% unless unlocked? %>
+    <%= render "shared/unlock_dialog", id: "notifications_unlock" %>
+  <% end %>
 </div>

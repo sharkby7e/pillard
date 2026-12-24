@@ -19,6 +19,11 @@ export default class extends Controller {
     }
   }
 
+  // The server renders the button hidden, so a page refresh mustn't hide it again.
+  keepVisibility(event) {
+    if (event.detail.attributeName === "hidden") event.preventDefault()
+  }
+
   async subscribe() {
     if (this.lockedValue) return this.element.querySelector("dialog").showModal()
 

@@ -26,6 +26,11 @@ export default class extends Controller {
     this.updateToggleState()
   }
 
+  // Only this device knows the theme, so a page refresh mustn't reset the button's state.
+  keepPressed(event) {
+    if (event.detail.attributeName === "aria-pressed") event.preventDefault()
+  }
+
   applyTheme() {
     const theme = this.getTheme()
 

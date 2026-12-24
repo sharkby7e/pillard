@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-10 pb-20">
   <% @pets.each do |pet| %>
-    <%= turbo_frame_tag dom_id(pet, :dosings), src: pet_path(pet) %>
+    <%= turbo_frame_tag dom_id(pet, :dosings), src: pet_path(pet), refresh: "morph" %>
   <% end %>
 </div>

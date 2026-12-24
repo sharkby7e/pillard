@@ -1,7 +1,7 @@
 <div data-controller="notifications dialog" data-notifications-locked-value="<%= !unlocked? %>">
   <button
     data-notifications-target="button"
-    data-action="click->notifications#subscribe"
+    data-action="click->notifications#subscribe turbo:before-morph-attribute->notifications#keepVisibility"
     type="button"
     hidden
     aria-label="Enable notifications"

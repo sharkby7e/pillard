@@ -8,12 +8,14 @@ class PushSubscription < ApplicationRecord
     end
   end
 
+  # Every notification is about today, so the push service drops any it can't deliver by midnight.
   def deliver(title:, body:, path:)
     WebPush.payload_send(
       message: { title: title, options: { body: body, icon: "/basil_icon.png", data: { path: path } }.compact }.to_json,
       endpoint: endpoint,
       p256dh: p256dh_key,
       auth: auth_key,
+      ttl: Time.current.seconds_until_end_of_day.to_i,
       vapid: Rails.application.credentials.vapid.slice(:subject, :public_key, :private_key)
     )
   rescue WebPush::ExpiredSubscription, WebPush::InvalidSubscription

@@ -38,7 +38,12 @@ plugin :tmp_restart
 plugin :tailwindcss if ENV.fetch("RAILS_ENV", "development") == "development"
 
 # Run the Solid Queue supervisor inside of Puma for single-server deployments.
-plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA"]
+# Async mode runs its worker, dispatcher and scheduler as threads in this process rather than
+# forking one each, to save memory on the shared server.
+if ENV["SOLID_QUEUE_IN_PUMA"]
+  plugin :solid_queue
+  solid_queue_mode :async
+end
 
 # Specify the PID file. Defaults to tmp/pids/server.pid in development.
 # In other environments, only set the PID file if requested.

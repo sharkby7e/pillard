@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe PushSubscription, type: :model do
+  include ActiveSupport::Testing::TimeHelpers
+
   describe ".broadcast" do
     let!(:phone) { create(:push_subscription) }
     let!(:other_phone) { create(:push_subscription) }
@@ -38,6 +40,16 @@ RSpec.describe PushSubscription, type: :model do
           "options" => { "body" => "Left ear", "icon" => "/basil_icon.png", "data" => { "path" => "/" } }
         )
       end
+    end
+
+    it "expires the notification at midnight Eastern" do
+      allow(WebPush).to receive(:payload_send)
+
+      travel_to Time.zone.local(2026, 12, 25, 19, 0) do
+        subscription.deliver(title: "Basil still hasn't been dosed today", body: nil, path: "/")
+      end
+
+      expect(WebPush).to have_received(:payload_send).with(hash_including(ttl: 5.hours.to_i - 1))
     end
 
     it "leaves the body out when there isn't one" do

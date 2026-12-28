@@ -1,12 +1,17 @@
 class DoseReminderJob < ApplicationJob
   queue_as :default
 
+  # One notification naming every undosed pet: the push service may keep only one message for an
+  # unreachable phone, so separate ones per pet can get lost.
   def perform(followup: false)
-    Pet.not_dosed_today.order(:name).each do |pet|
-      PushSubscription.broadcast(
-        title: "#{pet.name} #{followup ? "still hasn't" : "hasn't"} been dosed today",
-        body: "Tap to log a dose"
-      )
-    end
+    names = Pet.not_dosed_today.order(:name).pluck(:name)
+    return if names.empty?
+
+    verb = names.one? ? "hasn't" : "haven't"
+
+    PushSubscription.broadcast(
+      title: "#{names.to_sentence} #{"still " if followup}#{verb} been dosed today",
+      body: "Tap to log a dose"
+    )
   end
 end

@@ -56,10 +56,16 @@ class DosingsController < ApplicationController
     @today_dosing = Dosing.new(created_at: Time.current)
   end
 
+  # Names who is left too, in case this replaces a reminder still waiting to reach a phone.
   def notify_other_devices
+    remaining = Pet.not_dosed_today.order(:name).pluck(:name)
+
     PushSubscription.broadcast(
       title: "#{@pet.name} was dosed",
-      body: @dosing.side && "#{@dosing.side.capitalize} ear",
+      body: [
+        @dosing.side && "#{@dosing.side.capitalize} ear.",
+        remaining.any? && "Still to dose: #{remaining.to_sentence}."
+      ].select(&:present?).join(" ").presence,
       except_endpoint: cookies[:push_endpoint]
     )
   end

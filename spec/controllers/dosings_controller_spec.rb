@@ -93,7 +93,7 @@ RSpec.describe DosingsController, type: :controller do
       post :create, params: { pet_id: basil.slug, dosing: { side: "left" } }
 
       expect(PushSubscription).to have_received(:broadcast).with(
-        title: "Basil was dosed", body: "Left ear", except_endpoint: "https://push.example.com/send/this-phone"
+        title: "Basil is a left-ear girl", body: nil, except_endpoint: "https://push.example.com/send/this-phone"
       )
     end
 

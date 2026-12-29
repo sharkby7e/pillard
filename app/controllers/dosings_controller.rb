@@ -58,8 +58,8 @@ class DosingsController < ApplicationController
 
   def notify_other_devices
     PushSubscription.broadcast(
-      title: "#{@pet.name} was dosed",
-      body: @dosing.side && "#{@dosing.side.capitalize} ear",
+      title: @dosing.side ? "#{@pet.name} is a #{@dosing.side}-ear girl" : "#{@pet.name} was dosed",
+      body: nil,
       except_endpoint: cookies[:push_endpoint]
     )
   end
